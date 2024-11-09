@@ -1,5 +1,13 @@
 Bienvenidos a la wiki de mi proyecto de la asignatura Mecatrónica del grado Ingeniería Robótica Software de la Universidad Rey Juan Carlos. Este espacio documenta todo el proceso de investigación, desarrollo y aprendizaje que conforma el proyecto. Los invito a seguir de cerca cada etapa, donde encontrarán detalles técnicos, avances y reflexiones clave que han guiado el trabajo. ¡Espero que disfruten el recorrido y que esta wiki sea de utilidad para comprender mejor el desarrollo del proyecto!
 
+# Índice
+
+1. [Introducción](#introducción)
+2. [Búsqueda de componentes](#búsqueda-de-componentes)
+   - [Servomotores](#servomotores)
+   - [Arduino UNO](#arduino-uno)
+   - [Conexiones](#conexiones)
+
 # Introducción
 
 
@@ -53,12 +61,12 @@ En este proyecto se han evaluado diversas opciones de servomotores en función d
    - **Voltaje de operación**: 4.8V a 6V  
    > De la marca Hitec, este servomotor es conocido por su precisión y durabilidad. Aunque su torque es un poco menor comparado con el MG996R, sigue siendo una opción confiable para aplicaciones que requieren un control preciso.
 
-### Componentes adicionales
 
-#### Arduino UNO
+
+### Arduino UNO
 - Este microcontrolador será el núcleo del proyecto, permitiendo gestionar el control de los servos, sensores y otros componentes electrónicos.
 
-#### Conexiones
+### Conexiones
 En este proyecto se han evaluado diversas opciones de conexión para facilitar la interconexión de sensores y actuadores con el Arduino, analizando factores como facilidad de uso, organización del cableado, distribución de voltaje y tierra, y compatibilidad con módulos adicionales. A continuación, se detallan las especificaciones de cada alternativa:
 
 1. **Sensor Shield Sensor Expansion Board V5 for Arduino UNO**
