@@ -5,6 +5,7 @@ Bienvenidos a la wiki de mi proyecto de la asignatura Mecatrónica del grado Ing
 1. [Introducción](#introducción)
 2. [Búsqueda de componentes](#búsqueda-de-componentes)
    - [Servomotores](#servomotores)
+   - [Micro Servo SG90](#micro-servo-sg90)
    - [Arduino UNO](#arduino-uno)
    - [Conexiones](#conexiones)
 
@@ -20,7 +21,7 @@ En este proyecto se han evaluado diversas opciones de servomotores en función d
 1. **MG996R (original, actualmente no disponible)**
    - **Torque**: 9.4 kg·cm (a 4.8V), hasta 11 kg·cm (a 6V)
    - **Velocidad**: 0.17 s/60° (a 4.8V), 0.15 s/60° (a 6V)
-   - **Rotación**: Limitado a 180°
+   - **Rotación**: 360°
    - **Peso**: 55 gramos
    - **Voltaje de operación**: 4.8V a 7.2V
    - **Engranajes**: Metálicos  
@@ -61,7 +62,7 @@ En este proyecto se han evaluado diversas opciones de servomotores en función d
    - **Voltaje de operación**: 4.8V a 6V  
    > De la marca Hitec, este servomotor es conocido por su precisión y durabilidad. Aunque su torque es un poco menor comparado con el MG996R, sigue siendo una opción confiable para aplicaciones que requieren un control preciso.
 
-
+### Micro Servo SG90
 
 ### Arduino UNO
 - Este microcontrolador será el núcleo del proyecto, permitiendo gestionar el control de los servos, sensores y otros componentes electrónicos.
