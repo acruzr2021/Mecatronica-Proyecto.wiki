@@ -74,6 +74,45 @@ En este proyecto se han evaluado diversas opciones de servomotores en función d
 
 ### Micro Servo SG90
 
+Servomotor compacto y ligero, muy popular en proyectos de robótica y electrónica por su tamaño reducido, bajo costo y facilidad de uso.
+
+- **Torque**:  
+  - 1.8 kg·cm a 4.8V  
+  - 2.5 kg·cm a 6V (máximo)
+  
+- **Velocidad**:  
+  - 0.12 segundos por 60° a 4.8V  
+  - 0.10 segundos por 60° a 6V
+
+- **Rango de rotación**:  
+  - 180° O 360º dependiendo del modelo
+
+- **Voltaje de operación**:  
+  - 4.8V a 6V (óptimo en 5V)
+
+- **Peso**:  
+  - Aproximadamente 9 gramos
+
+- **Material de engranajes**:  
+  - Plástico
+
+- **Dimensiones**:  
+  - 22.2 x 11.8 x 22.0 mm
+
+- **Conector**:  
+  - 3 cables (positivo, negativo, señal de control)
+  
+- **Corriente en reposo**:  
+  - 10 mA (a 5V)
+
+- **Corriente máxima**:  
+  - 650 mA (a 6V)
+
+- **Ángulo de control**:  
+  - 0° a 180° o de 0º a 360º (usualmente controlado por PWM)
+
+
+
 ### Arduino UNO
 - Este microcontrolador será el núcleo del proyecto, permitiendo gestionar el control de los servos, sensores y otros componentes electrónicos.
 
