@@ -85,36 +85,20 @@ Servomotor compacto y ligero, muy popular en proyectos de robótica y electróni
   - 0.10 segundos por 60° a 6V
 
 - **Rango de rotación**:  
-  - 180° O 360º dependiendo del modelo
+  - 180° O 360º dependiendo del modelo (usualmente controlado por PWM)
 
 - **Voltaje de operación**:  
   - 4.8V a 6V (óptimo en 5V)
 
-- **Peso**:  
-  - Aproximadamente 9 gramos
-
-- **Material de engranajes**:  
-  - Plástico
-
-- **Dimensiones**:  
+- **Dimensiones y peso**:  
   - 22.2 x 11.8 x 22.0 mm
-
-- **Conector**:  
-  - 3 cables (positivo, negativo, señal de control)
+  - Aproximadamente 9 gramos.
   
-- **Corriente en reposo**:  
-  - 10 mA (a 5V)
-
-- **Corriente máxima**:  
-  - 650 mA (a 6V)
-
-- **Ángulo de control**:  
-  - 0° a 180° o de 0º a 360º (usualmente controlado por PWM)
-
+- **Corriente**:  
+  - En reposo: 10 mA (a 5V)
+  - Máxima: 650 mA (a 6V)
 
 ### Placas
-
-### Comparación entre Arduino UNO y ESP32
 
 1. **Arduino UNO**  
    El **Arduino UNO** es uno de los microcontroladores más populares en la comunidad de electrónica y robótica, especialmente diseñado para principiantes. Basado en el **ATmega328P**, el UNO es conocido por su simplicidad y accesibilidad. Con un procesador de 16 MHz, ofrece un rendimiento adecuado para proyectos básicos como control de servos, lectura de sensores y proyectos interactivos simples. Dispone de 14 pines de entrada/salida digitales (6 de ellos con capacidad PWM) y 6 entradas analógicas. Su memoria es bastante modesta, con 32 KB de memoria Flash, 2 KB de SRAM y 1 KB de EEPROM. Además, funciona con un voltaje de 5V, lo que lo hace fácil de integrar con otros dispositivos. A pesar de su limitación en velocidad y conectividad, su bajo costo y facilidad de uso lo convierten en una opción ideal para quienes comienzan con la programación y la electrónica.
