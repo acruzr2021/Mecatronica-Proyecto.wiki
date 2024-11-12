@@ -112,9 +112,36 @@ Servomotor compacto y ligero, muy popular en proyectos de robótica y electróni
   - 0° a 180° o de 0º a 360º (usualmente controlado por PWM)
 
 
+### Placas
 
-### Arduino UNO
-- Este microcontrolador será el núcleo del proyecto, permitiendo gestionar el control de los servos, sensores y otros componentes electrónicos.
+### Comparación entre Arduino UNO y ESP32
+
+1. **Arduino UNO**  
+   El **Arduino UNO** es uno de los microcontroladores más populares en la comunidad de electrónica y robótica, especialmente diseñado para principiantes. Basado en el **ATmega328P**, el UNO es conocido por su simplicidad y accesibilidad. Con un procesador de 16 MHz, ofrece un rendimiento adecuado para proyectos básicos como control de servos, lectura de sensores y proyectos interactivos simples. Dispone de 14 pines de entrada/salida digitales (6 de ellos con capacidad PWM) y 6 entradas analógicas. Su memoria es bastante modesta, con 32 KB de memoria Flash, 2 KB de SRAM y 1 KB de EEPROM. Además, funciona con un voltaje de 5V, lo que lo hace fácil de integrar con otros dispositivos. A pesar de su limitación en velocidad y conectividad, su bajo costo y facilidad de uso lo convierten en una opción ideal para quienes comienzan con la programación y la electrónica.
+
+   - **Microcontrolador**: ATmega328P
+   - **Frecuencia de operación**: 16 MHz
+   - **Voltaje de operación**: 5V
+   - **Entradas/Salidas digitales**: 14 pines (6 PWM)
+   - **Entradas analógicas**: 6 pines
+   - **Memoria Flash**: 32 KB
+   - **Memoria SRAM**: 2 KB
+   - **Memoria EEPROM**: 1 KB
+   - **Comunicación**: UART, I2C, SPI
+   - **Conectividad**: No dispone de Wi-Fi ni Bluetooth
+
+2. **ESP32**  
+   El **ESP32** es una opción más avanzada y poderosa, especialmente diseñada para proyectos que requieren mayor potencia de procesamiento y conectividad. Utiliza un **microprocesador Dual-core Tensilica LX6** que puede operar hasta 240 MHz, lo que le permite manejar tareas más complejas, como aplicaciones en tiempo real y procesamiento de señales. Además, funciona con un voltaje de 3.3V y ofrece una mayor capacidad de memoria, con 4 MB de Flash y 520 KB de SRAM. Lo que realmente distingue al ESP32 es su capacidad de conectividad integrada: tiene soporte para **Wi-Fi** y **Bluetooth**, lo que lo hace ideal para proyectos de **Internet de las Cosas (IoT)** y comunicaciones inalámbricas. A pesar de ser más complejo de programar que el Arduino UNO, su capacidad para manejar múltiples tareas y su conectividad lo convierten en una opción más robusta para proyectos avanzados. Además, tiene una gran cantidad de pines de entrada/salida (34 pines en total) y soporte para múltiples interfaces de comunicación.
+
+   - **Microcontrolador**: Dual-core Tensilica LX6
+   - **Frecuencia de operación**: Hasta 240 MHz
+   - **Voltaje de operación**: 3.3V
+   - **Entradas/Salidas digitales**: 34 pines (con PWM, ADC, DAC)
+   - **Entradas analógicas**: 18 pines
+   - **Memoria Flash**: 4 MB
+   - **Memoria SRAM**: 520 KB
+   - **Comunicación**: UART, I2C, SPI, CAN, Wi-Fi, Bluetooth
+   - **Conectividad**: Wi-Fi 802.11 b/g/n, Bluetooth v4.2
 
 ### Conexiones
 En este proyecto se han evaluado diversas opciones de conexión para facilitar la interconexión de sensores y actuadores con el Arduino, analizando factores como facilidad de uso, organización del cableado, distribución de voltaje y tierra, y compatibilidad con módulos adicionales. A continuación, se detallan las especificaciones de cada alternativa:
