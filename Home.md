@@ -4,7 +4,7 @@ Bienvenidos a la wiki de mi proyecto de la asignatura Mecatrónica del grado Ing
 
 1. [Introducción](#introducción)
    - [Metas](#metas)
-2. [Búsqueda de componentes](#búsqueda-de-componentes)
+2. [Búsqueda y análisis de componentes](#búsqueda-y-análisis-de-componentes)
    - [Servomotores](#servomotores)
    - [Micro Servo SG90](#micro-servo-sg90)
    - [Arduino UNO](#arduino-uno)
@@ -22,7 +22,7 @@ Este proyecto se centra en la construcción y modelado de un brazo robótico ind
 * **Conexión a un servidor**: Integración del brazo con un servidor para el control remoto y la gestión de datos en tiempo real.
 * **Modo de seguridad**: Integración de un sensor que permita la detección de una persona cercana al brazo robótico.
 
-# Búsqueda de componentes
+# Búsqueda y análisis de componentes
 
 ### Servomotores
 
