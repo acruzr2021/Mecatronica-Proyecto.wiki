@@ -9,6 +9,8 @@ Bienvenidos a la wiki de mi proyecto de la asignatura Mecatrónica del grado Ing
    - [Micro Servo SG90](#micro-servo-sg90)
    - [Arduino UNO](#arduino-uno)
    - [Conexiones](#conexiones)
+3. [End Effector](#end-effector)
+   - [Gripper](#gripper)
 
 # Introducción
 
