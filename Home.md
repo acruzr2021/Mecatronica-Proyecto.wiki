@@ -174,46 +174,96 @@ La inspiración para este diseño proviene del artículo [**Force control for ro
 
 Este enfoque destaca por su robustez mecánica y la precisión en la transmisión del movimiento, aunque requiere una fabricación más compleja debido al mecanizado del eje helicoidal y el acoplamiento de los engranajes. Sin embargo, es una solución ideal para garantizar la sincronización y la distribución uniforme de fuerza entre las dos palas del gripper.
 
+#### 1. Eje helicoidal
 
-### Diseño del eje helicoidal para el gripper
+El eje helicoidal tiene un perfil triangular y se extiende a lo largo de una hélice. Los parámetros clave son los siguientes:
 
-El diseño del eje helicoidal es una etapa crucial para transmitir el movimiento del motor hacia los engranajes que accionan las pinzas del gripper. Este componente debe ser preciso y estar correctamente dimensionado para asegurar un acoplamiento eficiente. A continuación, se describe cómo puedes desarrollarlo utilizando FreeCAD.
+##### Parámetros iniciales
 
-#### Preparativos iniciales
+- **Paso:** 3 mm (distancia entre dos vueltas consecutivas).
+- **Radio:** 4 mm (diámetro de 8 mm).
+- **Perfil:** Triángulo isósceles.
 
-Antes de comenzar, asegúrate de tener habilitado el módulo **Gear** en FreeCAD. Este módulo ofrece herramientas específicas para la creación de engranajes y componentes relacionados. Si no está disponible en tu instalación, puedes activarlo desde el **Addon Manager** siguiendo estos pasos:
+##### Dimensiones del perfil triangular
 
-1. Ve a `Tools > Addon Manager`.
-2. Busca el módulo **Gear** en la lista y haz clic en "Install".
-3. Reinicia FreeCAD para completar la instalación.
+1. **Base del triángulo:**
+   - Debe ser menor o igual al paso del tornillo para evitar solapamiento.
+   - Se utiliza un 60 % del paso:
+     - Base = 0.6 × 3 = 1.8 mm.
 
-Con el módulo habilitado, estarás listo para diseñar el eje helicoidal y sus engranajes.
+2. **Altura del triángulo:**
+   - Representa cuánto sobresale la rosca desde el núcleo.
+   - Se calcula como el 40 % del radio:
+     - Altura = 0.4 × 4 = 1.6 mm.
 
-#### Creación del engranaje helicoidal
+3. **Ángulo de los vértices:**
+   - Se utiliza un ángulo estándar de 60°, típico para tornillos métricos.
 
-Para diseñar el engranaje helicoidal que interactuará con el tornillo sin fin, investigué el **Workbench Gear** en FreeCAD. Este entorno permite crear engranajes con los parámetros necesarios para adaptarlos a tu proyecto. 
+##### Creación en FreeCAD
 
-1. Dentro del Workbench Gear, selecciona la opción **Helical Gear**.
-2. Configura los parámetros del engranaje según las necesidades del diseño:
-   - **Número de dientes**: Define la cantidad de dientes del engranaje según la relación de transmisión deseada.
-   - **Módulo**: Este valor define el tamaño de los dientes. Es importante usar un módulo compatible con el tornillo sin fin.
-   - **Ancho del engranaje**: Ajusta el espesor del engranaje para que soporte las fuerzas previstas en el sistema.
-   - **Ángulo de hélice**: Configura este ángulo para asegurar que el engranaje helicoidal se acople correctamente con el tornillo sin fin. Un ángulo de 20° es común en este tipo de diseños.
+1. **Dibujo del perfil:**
+   - Cambiar al **Workbench Part Design**.
+   - Crear un croquis con un triángulo isósceles:
+     - Base: 1.8 mm.
+     - Altura: 1.6 mm.
+     - Centrar el triángulo en el eje del tornillo.
 
-Una vez configurados los parámetros, se genera el modelo 3D del engranaje. Es importante verificar que su tamaño y forma coincidan con las especificaciones del tornillo sin fin.
+2. **Generación de la hélice:**
+   - Cambiar al **Workbench Part**.
+   - Crear una hélice desde *Part > Create Primitives > Helix* con:
+     - Paso: 3 mm.
+     - Radio: 4 mm.
 
-#### Diseño del tornillo sin fin
+3. **Barrido del perfil:**
+   - Seleccionar el perfil triangular.
+   - Usar la herramienta **Sweep** (*Part > Sweep* o *Additive Pipe* en Part Design).
+   - Seleccionar la hélice como trayectoria.
+   - Confirmar para obtener el eje helicoidal.
 
-El tornillo sin fin es el componente clave que transmitirá el movimiento al engranaje helicoidal. Para diseñarlo:
+---
 
-1. Crea un nuevo cuerpo en FreeCAD y utiliza la herramienta de modelado **Part Design**.
-2. Dibuja un perfil helicoidal utilizando la herramienta **Helix**:
-   - Define el paso helicoidal y el diámetro exterior del tornillo.
-   - Ajusta el número de vueltas y la altura total para que se corresponda con la longitud del engranaje helicoidal.
-3. Usando una operación de barrido (**Sweep**), combina el perfil de la hélice con la forma del tornillo para obtener el modelo final.
+#### 2. Engranajes asimétricos para las pinzas
 
+Los engranajes asimétricos deben acoplarse al eje helicoidal y transferir movimiento a las pinzas. Su diseño depende de la relación de transmisión, el paso helicoidal y el módulo.
 
+##### Parámetros iniciales
 
+- **Módulo:** Define el tamaño de los dientes. Se elige un módulo de 1.5 mm para compatibilidad con el eje helicoidal.
+- **Relación de transmisión:** Determina el número de dientes de los engranajes. Aquí se utiliza una relación inicial de 1:1.
+- **Ángulo helicoidal:** Igual y opuesto al ángulo de la hélice del eje helicoidal.
+
+##### Dimensiones clave
+
+1. **Engranaje principal (helicoidal):**
+   - **Módulo:** 1.5 mm.
+   - **Número de dientes:** 
+     - Número de dientes = Diámetro primitivo / Módulo.
+     - Número de dientes = 10 / 1.5 ≈ 6.67 (se redondea a 8 dientes).
+   - **Diámetro primitivo:** 10 mm.
+   - **Ángulo helicoidal:** 20° (igual al del eje helicoidal).
+
+2. **Engranaje secundario (pinzas):**
+   - **Módulo:** Igual al principal (1.5 mm).
+   - **Número de dientes:** Inicialmente igual al principal (8 dientes).
+   - **Relación de transmisión:** Ajustable para modificar la velocidad de las pinzas.
+
+3. **Espaciado entre el eje y el engranaje:**
+   - Distancia = (Diámetro primitivo del engranaje / 2) + Radio del eje helicoidal.
+   - Distancia = (10 / 2) + 4 = 9 mm.
+
+#### Creación en FreeCAD
+
+1. **Engranaje helicoidal:**
+   - Cambiar al **Workbench Gear**.
+   - Seleccionar *Helical Gear* y configurar:
+     - Módulo: 1.5 mm.
+     - Número de dientes: 8.
+     - Ángulo helicoidal: 20°.
+
+2. **Engranaje secundario:**
+   - Crear un segundo engranaje helicoidal o recto.
+   - Usar el mismo módulo (1.5 mm).
+   - Ajustar el número de dientes según la relación de transmisión.
 
 
 
