@@ -153,3 +153,66 @@ En este proyecto se han evaluado diversas opciones de conexión para facilitar l
      - No cuenta con soporte de alimentación externa directo, lo que podría sobrecargar el Arduino al conectar dispositivos de mayor consumo.
      - No incluye pines dedicados para módulos de comunicación como I2C y UART, lo cual requiere identificar manualmente estos pines en el Arduino.
 
+# End Effector
+
+Para poder permitir que el end effector pudiese ser intercambiable, era necesario modificar el modelo de la pieza que sujeta al motor que mueve la herramienta, para poder acoplar y desacoplarla fácilmente
+
+## Gripper
+
+Con el cambio en la posición del motor, surgió la necesidad de investigar alternativas para transmitir el movimiento generado por el motor de forma horizontal hacia los engranajes que controlan las dos palas del gripper. Esta transmisión debe ser eficiente y precisa para garantizar un correcto funcionamiento del sistema.
+
+### Eje helicoidal con engranajes
+
+Una de las opciones consideradas fue el uso de un **eje helicoidal** acoplado al eje del motor. Este diseño permitiría transferir el movimiento rotacional del motor a los engranajes conectados a las palas del gripper, asegurando un movimiento coordinado y uniforme de ambas piezas. 
+
+La inspiración para este diseño proviene del artículo [**Force control for robot end effectors**](https://www.controlsdrivesautomation.com/Force-control-for-end-effectors), que detalla una configuración similar aplicada en sistemas de control de fuerza para efectores finales en robótica. Basándome en este artículo, realicé un esquema para las piezas y las palas que integran el mecanismo del gripper.
+
+![Gripper Design](https://github.com/user-attachments/assets/1e9b77bb-282d-46f3-b78e-fc992e08449c)
+> **Nota**: El diseño del artículo [**Force control for robot end effectors**](https://www.controlsdrivesautomation.com/Force-control-for-end-effectors).
+
+Este enfoque destaca por su robustez mecánica y la precisión en la transmisión del movimiento, aunque requiere una fabricación más compleja debido al mecanizado del eje helicoidal y el acoplamiento de los engranajes. Sin embargo, es una solución ideal para garantizar la sincronización y la distribución uniforme de fuerza entre las dos palas del gripper.
+
+
+### Diseño del eje helicoidal para el gripper
+
+El diseño del eje helicoidal es una etapa crucial para transmitir el movimiento del motor hacia los engranajes que accionan las pinzas del gripper. Este componente debe ser preciso y estar correctamente dimensionado para asegurar un acoplamiento eficiente. A continuación, se describe cómo puedes desarrollarlo utilizando FreeCAD.
+
+#### Preparativos iniciales
+
+Antes de comenzar, asegúrate de tener habilitado el módulo **Gear** en FreeCAD. Este módulo ofrece herramientas específicas para la creación de engranajes y componentes relacionados. Si no está disponible en tu instalación, puedes activarlo desde el **Addon Manager** siguiendo estos pasos:
+
+1. Ve a `Tools > Addon Manager`.
+2. Busca el módulo **Gear** en la lista y haz clic en "Install".
+3. Reinicia FreeCAD para completar la instalación.
+
+Con el módulo habilitado, estarás listo para diseñar el eje helicoidal y sus engranajes.
+
+#### Creación del engranaje helicoidal
+
+Para diseñar el engranaje helicoidal que interactuará con el tornillo sin fin, investigué el **Workbench Gear** en FreeCAD. Este entorno permite crear engranajes con los parámetros necesarios para adaptarlos a tu proyecto. 
+
+1. Dentro del Workbench Gear, selecciona la opción **Helical Gear**.
+2. Configura los parámetros del engranaje según las necesidades del diseño:
+   - **Número de dientes**: Define la cantidad de dientes del engranaje según la relación de transmisión deseada.
+   - **Módulo**: Este valor define el tamaño de los dientes. Es importante usar un módulo compatible con el tornillo sin fin.
+   - **Ancho del engranaje**: Ajusta el espesor del engranaje para que soporte las fuerzas previstas en el sistema.
+   - **Ángulo de hélice**: Configura este ángulo para asegurar que el engranaje helicoidal se acople correctamente con el tornillo sin fin. Un ángulo de 20° es común en este tipo de diseños.
+
+Una vez configurados los parámetros, se genera el modelo 3D del engranaje. Es importante verificar que su tamaño y forma coincidan con las especificaciones del tornillo sin fin.
+
+#### Diseño del tornillo sin fin
+
+El tornillo sin fin es el componente clave que transmitirá el movimiento al engranaje helicoidal. Para diseñarlo:
+
+1. Crea un nuevo cuerpo en FreeCAD y utiliza la herramienta de modelado **Part Design**.
+2. Dibuja un perfil helicoidal utilizando la herramienta **Helix**:
+   - Define el paso helicoidal y el diámetro exterior del tornillo.
+   - Ajusta el número de vueltas y la altura total para que se corresponda con la longitud del engranaje helicoidal.
+3. Usando una operación de barrido (**Sweep**), combina el perfil de la hélice con la forma del tornillo para obtener el modelo final.
+
+
+
+
+
+
+
