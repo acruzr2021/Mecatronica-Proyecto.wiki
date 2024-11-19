@@ -311,3 +311,17 @@ El paso helicoidal (P) ya fue calculado como:
 
 
 P = 1.5 * π ≈ 4.71 mm
+
+
+### Resultado
+
+* Diseño Freecad
+
+![FreeCad_v2](https://github.com/user-attachments/assets/f4ba67d9-74c7-41b8-96e4-15437f6ab4f4)
+
+* Impresión junto a un engranaje de la pinza:
+
+![Intento_2](https://github.com/user-attachments/assets/07a3d900-dafb-42fe-80aa-60d6ccae8c93)
+
+
+
