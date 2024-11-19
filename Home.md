@@ -263,6 +263,12 @@ El prototipo inicial presentó los siguientes problemas:
 - **Acoplamiento impreciso**: El eje helicoidal no encajaba correctamente con los engranajes.
 - **Fragilidad estructural**: La conexión entre el eje helicoidal y el motor se rompía debido a la baja densidad de material en esa área (PLA).
 
+* Diseño Freecad:
+
+![image](https://github.com/user-attachments/assets/be8676a0-52c5-4c27-b634-854524d458a5)
+
+* Diseño impreso:
+
 ![Primer intento](https://github.com/user-attachments/assets/0deca8ff-d922-4c19-bd55-78ee02a711fa)
 
 
@@ -324,4 +330,12 @@ P = 1.5 * π ≈ 4.71 mm
 ![Intento_2](https://github.com/user-attachments/assets/07a3d900-dafb-42fe-80aa-60d6ccae8c93)
 
 
+## Tercer intento
 
+Viendo los problemas de profundidad de los surcos, me limité a agrandar los surcos
+
+* Diseño Freecad
+
+![Freecad_v3](https://github.com/user-attachments/assets/d85acf52-a6ba-4fa0-8ee7-427c14aa5fc0)
+
+* Diseño impreso:
