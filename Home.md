@@ -285,6 +285,8 @@ En este segundo intento, se decidió **mantener los engranajes de las pinzas** y
   - Base: 0.75 mm
   - Altura: 1.5 mm  
 
+Esta vez, para evitar el problema de que la zona donde se encuentra el hueco para en empalme del motor no quedase tan poco denso, decidí extender esa zona y no poner rosca en ese tramo de la pieza, además de agrandar el radio de la pieza.
+
 #### **Problemas detectados y problemas resueltos**
 * **Surco demasiado pequeño:** el diente del engranaje de las pinzas no encaja correctamente en el surco del eje helicoidal.
 * **Espaciado entre surcos correcto:** el espacio axial entre surcos funciona correctamente, pero el problema reside en la geometría del surco.
