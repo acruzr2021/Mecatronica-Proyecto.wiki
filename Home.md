@@ -157,134 +157,111 @@ En este proyecto se han evaluado diversas opciones de conexión para facilitar l
 
 # End Effector
 
-Para permitir que el **end effector** sea intercambiable, se modificó el modelo de la pieza que sujeta el motor que mueve la herramienta, de forma que pueda acoplarse y desacoplarse fácilmente.
+Para poder permitir que el end effector pudiese ser intercambiable, era necesario modificar el modelo de la pieza que sujeta al motor que mueve la herramienta, para poder acoplar y desacoplarla fácilmente
 
 ## Gripper
 
-Con el cambio en la posición del motor, surgió la necesidad de investigar alternativas para transmitir el movimiento generado por el motor (en orientación horizontal) hacia los engranajes que controlan las dos palas del **gripper**. Esta transmisión debe ser eficiente y precisa para garantizar un correcto funcionamiento del sistema.
+Con el cambio en la posición del motor, surgió la necesidad de investigar alternativas para transmitir el movimiento generado por el motor de forma horizontal hacia los engranajes que controlan las dos palas del gripper. Esta transmisión debe ser eficiente y precisa para garantizar un correcto funcionamiento del sistema.
 
 ### Eje helicoidal con engranajes
 
-Se consideró el uso de un **eje helicoidal** acoplado al eje del motor. Este diseño permitiría transferir el movimiento rotacional del motor a los engranajes conectados a las palas del gripper, asegurando un movimiento coordinado y uniforme de ambas piezas. 
+Una de las opciones consideradas fue el uso de un **eje helicoidal** acoplado al eje del motor. Este diseño permitiría transferir el movimiento rotacional del motor a los engranajes conectados a las palas del gripper, asegurando un movimiento coordinado y uniforme de ambas piezas. 
 
-La inspiración para este diseño proviene del artículo [**Force control for robot end effectors**](https://www.controlsdrivesautomation.com/Force-control-for-end-effectors), donde se detalla una configuración similar aplicada en sistemas de control de fuerza para efectores finales en robótica. 
+La inspiración para este diseño proviene del artículo [**Force control for robot end effectors**](https://www.controlsdrivesautomation.com/Force-control-for-end-effectors), que detalla una configuración similar aplicada en sistemas de control de fuerza para efectores finales en robótica. Basándome en este artículo, realicé un esquema para las piezas y las palas que integran el mecanismo del gripper.
 
 ![Gripper Design](https://github.com/user-attachments/assets/1e9b77bb-282d-46f3-b78e-fc992e08449c)
-> **Nota**: Diseño basado en el artículo [**Force control for robot end effectors**](https://www.controlsdrivesautomation.com/Force-control-for-end-effectors).
+> **Nota**: El diseño del artículo [**Force control for robot end effectors**](https://www.controlsdrivesautomation.com/Force-control-for-end-effectors).
 
-Este enfoque destaca por su robustez mecánica y la precisión en la transmisión del movimiento, aunque requiere una fabricación más compleja debido al mecanizado del eje helicoidal y el acoplamiento de los engranajes.
+Este enfoque destaca por su robustez mecánica y la precisión en la transmisión del movimiento, aunque requiere una fabricación más compleja debido al mecanizado del eje helicoidal y el acoplamiento de los engranajes. Sin embargo, es una solución ideal para garantizar la sincronización y la distribución uniforme de fuerza entre las dos palas del gripper.
+
+---
+
+### Diseño del eje helicoidal
+
+El eje helicoidal tiene un perfil triangular que se repite a lo largo de una hélice. Los parámetros del diseño se definen mediante fórmulas para garantizar un ajuste óptimo.
+
+### Parámetros y fórmulas clave
+
+1. **Paso**:
+   - Es la distancia entre dos vueltas consecutivas del helicoidal.
+   - Depende del espacio disponible en el diseño y la relación con el módulo de los engranajes.
+
+2. **Radio**:
+   - Es la distancia desde el centro del eje al vértice del perfil helicoidal.
+   - Depende del diámetro total deseado del eje.
+
+3. **Perfil triangular**:
+   - **Base del triángulo (b)**:
+     - `b = factor_b * Paso`.
+     - Donde `factor_b` es un porcentaje del paso para evitar solapamientos.
+
+   - **Altura del triángulo (h)**:
+     - `h = factor_h * Radio`.
+     - Donde `factor_h` es un porcentaje del radio para determinar la profundidad del diente.
+
+   - **Ángulo del vértice**:
+     - Suele ser estándar (por ejemplo, **60°**) según la geometría requerida para el acoplamiento.
+
+4. **Generación de la hélice**:
+   - **Paso helicoidal**: Especificado como la distancia recorrida por el perfil en cada vuelta completa alrededor del eje.
+   - **Radio**: Es el radio central alrededor del cual se generará la hélice.
+
+---
+
+## Diseño de los engranajes
+
+El diseño de los engranajes requiere calcular sus parámetros clave en función de las dimensiones del eje helicoidal.
+
+### Fórmulas clave
+
+1. **Módulo (m)**:
+   - `m = Paso / π`.
+   - El módulo relaciona el paso del engranaje con el tamaño de sus dientes.
+
+2. **Número de dientes (z)**:
+   - `z = Diámetro primitivo / m`.
+
+3. **Ángulo helicoidal**:
+   - Depende del ángulo del eje helicoidal para garantizar un acoplamiento adecuado.
+
+4. **Distancia entre ejes (d_a)**:
+   - `d_a = (Diámetro primitivo del engranaje / 2) + Radio del eje helicoidal`.
 
 ---
 
 ## Primer intento
 
-### Diseño del eje helicoidal
+### Datos tomados
 
-El eje helicoidal tiene un perfil triangular que se repite a lo largo de una hélice. Se realizaron los siguientes cálculos para definir sus parámetros:
+Los parámetros utilizados en el primer intento del diseño fueron los siguientes:
 
-### Parámetros y fórmulas clave
+#### Eje helicoidal
 
-1. **Paso**: Distancia entre dos vueltas consecutivas del helicoidal.
-   - Valor: **3 mm**.
-
-2. **Radio**: Distancia desde el centro del eje al vértice del perfil helicoidal.
-   - Valor: **4 mm** (diámetro = 8 mm).
-
+1. **Paso**: 3 mm.
+2. **Radio**: 4 mm (diámetro total: 8 mm).
 3. **Perfil triangular**:
-   - **Base del triángulo (b)**:
-     - Fórmula: \( b = 0.6 \times \text{Paso} \).
-     - Valor: \( b = 0.6 \times 3 = 1.8 \, \text{mm} \).
+   - Base: `b = 0.6 * 3 = 1.8 mm`.
+   - Altura: `h = 0.4 * 4 = 1.6 mm`.
+   - Ángulo del vértice: 60°.
 
-   - **Altura del triángulo (h)**:
-     - Fórmula: \( h = 0.4 \times \text{Radio} \).
-     - Valor: \( h = 0.4 \times 4 = 1.6 \, \text{mm} \).
+#### Engranajes
 
-   - **Ángulo del vértice**: Ángulo estándar de **60°**, típico para tornillos métricos.
-
----
-
-### Diseño en FreeCAD
-
-1. **Creación del perfil triangular**:
-   - **Workbench**: Part Design.
-   - Dibujar un croquis con un triángulo isósceles:
-     - Base: **1.8 mm**.
-     - Altura: **1.6 mm**.
-     - Centrar el triángulo en el eje del tornillo.
-
-2. **Generación de la hélice**:
-   - **Workbench**: Part.
-   - Crear una hélice con:
-     - Paso: **3 mm**.
-     - Radio: **4 mm**.
-
-3. **Barrido del perfil triangular**:
-   - Seleccionar el perfil y usar la herramienta **Sweep** (*Part > Sweep* o *Additive Pipe* en Part Design).
-   - Seleccionar la hélice como trayectoria.
+1. **Módulo (m)**: 1.5 mm.
+2. **Número de dientes (z)**:
+   - `z = 10 / 1.5 ≈ 6.67` (redondeado a 8 dientes).
+3. **Diámetro primitivo (d)**:
+   - `d = z * m = 8 * 1.5 = 12 mm`.
+4. **Distancia entre ejes**:
+   - `d_a = (10 / 2) + 4 = 9 mm`.
 
 ---
 
-### Diseño de los engranajes
+### Observaciones del primer intento
 
-### Parámetros y fórmulas clave
+El prototipo inicial presentó los siguientes problemas:
 
-Se diseñaron dos engranajes asimétricos:
-
-1. **Engranaje helicoidal (principal)**:
-   - **Módulo (m)**: Relación entre el paso y el número de dientes.
-     - Valor: \( m = 1.5 \, \text{mm} \).
-   - **Número de dientes (z)**:
-     - Fórmula: \( z = \frac{\text{Diámetro primitivo}}{m} \).
-     - Valor: \( z = \frac{10}{1.5} \approx 6.67 \) (redondeado a **8 dientes**).
-   - **Diámetro primitivo (d)**:
-     - Fórmula: \( d = z \times m \).
-     - Valor: \( d = 8 \times 1.5 = 12 \, \text{mm} \).
-   - **Ángulo helicoidal**: **20°**, opuesto al ángulo del eje helicoidal.
-
-2. **Engranaje secundario (pinzas)**:
-   - **Módulo (m)**: Igual al principal, **1.5 mm**.
-   - **Número de dientes (z)**: Inicialmente igual al principal (**8 dientes**).
-   - **Relación de transmisión (i)**:
-     - Inicialmente **1:1**, ajustable según los requerimientos del sistema.
-
-3. **Espaciado entre el eje helicoidal y el engranaje**:
-   - Fórmula: \( \text{Distancia} = \frac{\text{Diámetro primitivo}}{2} + \text{Radio del eje helicoidal} \).
-   - Valor: \( \text{Distancia} = \frac{10}{2} + 4 = 9 \, \text{mm} \).
-
----
-
-### Diseño en FreeCAD
-
-1. **Creación del engranaje helicoidal**:
-   - **Workbench**: Gear.
-   - Seleccionar *Helical Gear* y configurar:
-     - Módulo: **1.5 mm**.
-     - Número de dientes: **8**.
-     - Ángulo helicoidal: **20°**.
-
-2. **Creación del engranaje secundario**:
-   - Crear un segundo engranaje (recto o helicoidal).
-   - Configurar con:
-     - Módulo: **1.5 mm**.
-     - Número de dientes: **8**.
-
-3. **Ensamblaje**:
-   - **Workbench**: A2Plus o Assembly4.
-   - Alinear el eje helicoidal con el engranaje principal.
-   - Asegurar el espaciado calculado.
-
----
-
-### Observaciones 
-
-El primer prototipo mostró problemas significativos en el diseño:
-
-- **Fallas en el acoplamiento:** El eje helicoidal no encajaba correctamente con los engranajes.
-- **Fragilidad estructural:** La zona de conexión entre el eje helicoidal y el motor se rompía debido a la baja densidad de material en esa área (PLA).
+- **Acoplamiento impreciso**: El eje helicoidal no encajaba correctamente con los engranajes.
+- **Fragilidad estructural**: La conexión entre el eje helicoidal y el motor se rompía debido a la baja densidad de material en esa área (PLA).
 
 ![Primer intento](https://github.com/user-attachments/assets/0deca8ff-d922-4c19-bd55-78ee02a711fa)
-
-
-
-
 
