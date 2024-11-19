@@ -265,3 +265,49 @@ El prototipo inicial presentó los siguientes problemas:
 
 ![Primer intento](https://github.com/user-attachments/assets/0deca8ff-d922-4c19-bd55-78ee02a711fa)
 
+
+## Segundo intento: Ajuste del diseño del eje helicoidal
+
+### Diseño inicial y problemas detectados
+
+En este segundo intento, se decidió **mantener los engranajes de las pinzas** y modificar únicamente el diseño del eje helicoidal. El diseño inicial del eje helicoidal se hizo con los siguientes parámetros:
+
+- **Ángulo helicoidal (beta):** 20°  
+- **Radio del eje:** 6.385 mm  
+- **Pitch (Paso helicoidal):** 4.71 mm  
+- **Triángulo del surco:**
+  - Base: 0.75 mm
+  - Altura: 1.5 mm  
+
+#### **Problemas detectados y problemas resueltos**
+* **Surco demasiado pequeño:** el diente del engranaje de las pinzas no encaja correctamente en el surco del eje helicoidal.
+* **Espaciado entre surcos correcto:** el espacio axial entre surcos funciona correctamente, pero el problema reside en la geometría del surco.
+
+---
+
+### Cálculos y ajustes necesarios
+
+Para solucionar el problema del surco, es importante ajustar la geometría del triángulo del surco para que encaje correctamente con los engranajes helicoidales de las pinzas.
+
+#### **Parámetros del engranaje de las pinzas**
+
+Recordemos que las pinzas utilizan engranajes helicoidales con los siguientes parámetros:
+
+- **Ángulo helicoidal (beta):** 20°  
+- **Módulo (m):** 1.5 mm  
+- **Número de dientes (z):** 8  
+- **Ancho del engranaje:** 7 mm  
+
+El diámetro primitivo (dp) del engranaje es:
+
+dp = m * z = 1.5 * 8 = 12 mm
+
+El radio primitivo (Rp) es:
+
+Rp = dp / 2 = 12 / 2 = 6 mm
+
+
+El paso helicoidal (P) ya fue calculado como:
+
+
+P = 1.5 * π ≈ 4.71 mm
