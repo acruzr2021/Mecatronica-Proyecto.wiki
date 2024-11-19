@@ -341,3 +341,6 @@ Viendo los problemas de profundidad de los surcos, me limité a agrandar los sur
 ![Freecad_v3](https://github.com/user-attachments/assets/d85acf52-a6ba-4fa0-8ee7-427c14aa5fc0)
 
 * Diseño impreso:
+
+![Intento_3](https://github.com/user-attachments/assets/a413fe38-da2f-40c3-a6e4-2cc5c5707d3b)
+
