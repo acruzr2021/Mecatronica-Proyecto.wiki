@@ -16,7 +16,7 @@ Bienvenidos a la wiki de mi proyecto de la asignatura Mecatrónica del grado Ing
 
 Este proyecto se centra en la construcción y modelado de un brazo robótico industrial en miniatura. Como base, se ha elegido el diseño disponible en el siguiente [repositorio](https://github.com/Picaio/KukaArm), que servirá como punto de partida para adaptar y personalizar el brazo según los objetivos específicos del proyecto.
 
-## Metas
+# Metas
 
 * **Diseño y construcción del brazo robótico**: Ensamblaje y ajuste de los componentes para crear un brazo funcional en miniatura.
 * **Implementación de indicadores LED**: Incorporación de LEDs para mostrar en tiempo real los distintos estados operativos del brazo.
